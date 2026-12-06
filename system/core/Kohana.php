@@ -1,4 +1,5 @@
 <?php defined('SYSPATH') OR die('No direct access allowed.');
+
 /**
  * Provides Kohana-specific helper functions. This is where the magic happens!
  *
@@ -102,7 +103,7 @@ final class Kohana {
 		}
 
 		// Disable notices and "strict" errors
-		$ER = error_reporting(~E_NOTICE & ~E_STRICT);
+		$ER = error_reporting(~E_NOTICE);
 
 		// Set the user agent
 		self::$user_agent = ( ! empty($_SERVER['HTTP_USER_AGENT']) ? trim($_SERVER['HTTP_USER_AGENT']) : '');
@@ -800,7 +801,7 @@ final class Kohana {
 	public static function exception_handler($exception, $message = NULL, $file = NULL, $line = NULL)
 	{
 		// PHP errors have 5 args, always
-		$PHP_ERROR = (func_num_args() === 5);
+		$PHP_ERROR = is_int($exception);
 
 		// Test to see if errors should be displayed
 		if ($PHP_ERROR AND (error_reporting() & $exception) === 0)

@@ -4,7 +4,7 @@
  * then a full URL will be used, eg: http://localhost/kohana/. If it only includes
  * the path, and a site_protocol is specified, the domain will be auto-detected.
  */
-$config['site_domain'] = '/kohana/';
+$config['site_domain'] = '/';
 
 /**
  * Force a default protocol to be used by the site. If no site_protocol is
@@ -61,7 +61,7 @@ $config['internal_cache_key'] = 'foobar-changeme';
  *
  * Do not enable this option if you are using output compression in php.ini!
  */
-$config['output_compression'] = FALSE;
+$config['output_compression'] = true;
 
 /**
  * Enable or disable global XSS filtering of GET, POST, and SERVER data. This
@@ -116,7 +116,7 @@ $config['extension_prefix'] = 'MY_';
  */
 $config['modules'] = array
 (
-	// MODPATH.'auth',      // Authentication
+	 MODPATH.'auth',      // Authentication
 	// MODPATH.'kodoc',     // Self-generating documentation
 	// MODPATH.'gmaps',     // Google Maps integration
 	// MODPATH.'archive',   // Archive utility
